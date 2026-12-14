@@ -1,0 +1,229 @@
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  flex-wrap: wrap;
+  align-content: center;
+}
+
+/* Button Hover animation */
+
+.btn-container,
+.card-container,
+.animate-card-container,
+.bouncing-ball-con {
+  margin-bottom: 40px;
+  width: 100%;
+}
+
+.animated-btn-one,
+.animated-btn-two,
+.animated-btn-three {
+  padding: 15px 35px;
+  background-color: green;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.animated-btn-one {
+  transition:
+    background-color 1s linear,
+    transform 1s linear,
+    padding 0.5s linear;
+}
+
+.animated-btn-two {
+  transition:
+    background-color 1s ease-in,
+    transform 1s ease-in,
+    padding 0.5s ease-in;
+}
+
+.animated-btn-three {
+  transition:
+    background-color 1s ease-out,
+    transform 1s ease-out,
+    padding 0.5s ease-out;
+}
+
+.animated-btn-one:hover,
+.animated-btn-two:hover,
+.animated-btn-three:hover {
+  background-color: darkgreen;
+  transform: scale(1.1);
+  padding: 18px 40px;
+}
+
+/* Card Animation with transform properties. */
+
+.card,
+.card-two,
+.card-three {
+  width: 150px;
+  height: 150px;
+  background-color: brown;
+  border-radius: 20px;
+  margin-bottom: 100px;
+}
+
+.card {
+  transition: all 1s ease-in;
+  transform-origin: top left;
+}
+
+.card-two {
+  transition: all 1s ease-out;
+  transform-origin: top left;
+}
+
+.card-three {
+  transition: all 1s linear;
+}
+
+.card:hover {
+  transform: translateX(100px) scale(1.2);
+}
+
+.card-two:hover {
+  transform: rotate(45deg) scale(1.5);
+}
+
+.card-three:hover {
+  transform: translateY(45px) rotate(90deg);
+}
+
+/* Transform origin */
+
+.card-con {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.card-con-one,
+.card-con-two,
+.card-con-three,
+.card-con-four {
+  width: 120px;
+  height: 120px;
+  border-radius: 10px;
+}
+
+.card-con-one {
+  background-color: brown;
+  transform-origin: top left;
+  transition: transform 0.6s ease-in-out;
+}
+
+.card-con-two {
+  background-color: aqua;
+  transform-origin: center;
+  transition: transform 0.6s ease-in-out;
+}
+
+.card-con-three {
+  background-color: bisque;
+  transform-origin: top right;
+  transition: transform 0.6s ease-in-out;
+}
+
+.card-con-four {
+  background-color: blueviolet;
+  transform-origin: bottom left;
+  transition: transform 0.6s ease-in-out;
+}
+
+.card-con-one:hover {
+  transform: rotate(45deg);
+}
+
+.card-con-two:hover {
+  transform: rotate(90deg);
+}
+
+.card-con-three:hover {
+  transform: rotate(180deg);
+}
+
+.card-con-four:hover {
+  transform: rotate(270deg);
+}
+
+/* Key frames */
+
+.card-animate,
+.card-animate-two,
+.card-animate-three {
+  width: 150px;
+  height: 150px;
+  border-radius: 10px;
+  background-color: blueviolet;
+}
+
+.card-animate {
+  animation: moverCard 3s linear infinite 0s alternate;
+}
+
+.card-animate:hover {
+  animation-play-state: paused;
+}
+
+/* @keyframes moverCard {
+  0% {
+    background-color: blueviolet;
+    transform: translateX(0px) rotate(0deg);
+  }
+  25% {
+    background-color: brown;
+    transform: translateX(400px) scale(1.5) rotate(90deg);
+  }
+  50% {
+    background-color: aqua;
+    transform: translateX(800px) scale(2) rotate(180deg);
+  }
+  75% {
+    background-color: brown;
+    transform: translateX(400px) scale(1.5) rotate(90deg);
+  }
+  100% {
+    background-color: blueviolet;
+    transform: translateX(0px) rotate(0deg);
+  }
+} */
+
+.card-animate-two {
+  animation: moverCard 3s linear infinite 2s alternate;
+}
+
+.card-animate-three {
+  animation: moverCard 3s linear infinite 4s alternate;
+}
+
+@keyframes moverCard {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(300px);
+  }
+}
+
+.bouncing-ball {
+  width: 20px;
+  height: 20px;
+  background-color: brown;
+  border-radius: 50%;
+  animation: bounceBall 0.8s linear infinite alternate;
+}
+
+@keyframes bounceBall {
+  0% {
+    transform: translateY(0px) scale(1);
+  }
+  100% {
+    transform: translateY(-100px) scale(1.5);
+  }
+}
